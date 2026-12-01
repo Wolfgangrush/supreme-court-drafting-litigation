@@ -34,8 +34,9 @@ Plain-language formatting reference for `supreme-court-drafting`. SC Registry re
 
 ## Section headers
 
-- Title Case, bold, 14 point
-- Spacing before heading: 12 pt · spacing after heading: 6 pt
+- Major section headers (`## Heading 2`): Spaced uppercase (`S T A T E M E N T   O F   F A C T S`, `Q U E S T I O N S   O F   L A W`, `G R O U N D S`, `M A I N   P R A Y E R`, etc.), bold, underlined, centered, letter-spaced (14 point)
+- Sub-headers (`### Heading 3`): Bold, left-aligned, 14 point
+- Spacing before heading: 18 pt (Heading 2) / 12 pt (Heading 3) · spacing after heading: 6 pt
 
 ## Cause Title block
 
@@ -71,11 +72,11 @@ Plain-language formatting reference for `supreme-court-drafting`. SC Registry re
   - Two-column table: Date | Event
   - Begins with the earliest material date; ends with the date of the impugned order
 
-## AOR Certificate (Order IV Rule 1(c) SC Rules 2013 — verbatim)
+## AOR Certificate (Order XXI Rule 3(1) / Order XXII Rule 2(1) read with Order IV SC Rules 2013 — verbatim)
 
-The AOR Certificate language is recited verbatim from the Rule:
+The AOR Certificate language is recited verbatim:
 
-> The Advocate-on-Record certifies that the petition is confined to the pleadings before the Court / Tribunal whose order is challenged and the other statutory requirements of the Supreme Court Rules 2013 have been complied with.
+> Certified that the Special Leave Petition is confined only to the pleadings before the Court / Tribunal whose order is challenged and the other documents relied upon in those proceedings. No additional facts, documents or grounds have been taken therein or relied upon in the Special Leave Petition. It is further certified that the copies of the documents / annexures attached to the Special Leave Petition are necessary to answer the questions of law raised in the Petition or to make out grounds urged in the Special Leave Petition for consideration of this Hon'ble Court.
 
 Placeholder block for AOR name + registration code + signature + date.
 

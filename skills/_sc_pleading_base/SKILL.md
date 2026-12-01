@@ -9,7 +9,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob
 Every Supreme Court drafting skill in this plugin extends this base. It encodes the structural skeleton mandated by:
 
 - The Constitution of India (Articles 32, 136, 137, 142)
-- The Supreme Court Rules, 2013 (Orders XXI, XXII, XL, XLVII, XLVIII, IV, V)
+- The Supreme Court Rules, 2013 (Orders IV, V, XXI, XXII, XXXVIII, XXXIX, XL, XLI, XLVII, XLVIII)
 - The Supreme Court Registry Practice Directions and Office Procedure Handbook
 
 The skeleton itself is uncopyrightable (universal section headers mandated by procedural law). The placeholders are filled at runtime from a user-supplied case folder. **No drafted prose from any external source is encoded; every connective phrase is original or directly recited from statute / Rule.**
@@ -81,10 +81,10 @@ Every annexure produced under this plugin uses the SC Registry convention:
 
 The case-type skill computes limitation from the impugned-order date in the user-supplied case folder. The universal rule set is:
 
-- **SLP (Civil / Criminal)** under Art. 136 — 90 days from the date of the judgment / order sought to be appealed against (60 days where a certificate of fitness has been refused) — Article 133 / 134 of the Constitution and Limitation Act 1963.
+- **SLP (Civil / Criminal)** under Art. 136 — 90 days from the date of the judgment / order sought to be appealed against (60 days where a certificate of fitness has been refused by the High Court, or in a case involving a sentence of death) — Article 133 of the Schedule to the Limitation Act, 1963 read with Order XXI Rule 1 / Order XXII Rule 1 of the Supreme Court Rules, 2013.
 - **Writ Petition under Art. 32** — no limitation prescribed by statute, but the Court applies delay-and-laches doctrine; the skill places a placeholder for the Petitioner to disclose the period.
-- **Transfer Petition** under Sec. 25 CPC / Sec. 406 BNSS — no limitation; computed from the cause for transfer.
-- **Review Petition** under Order XLVII CPC read with Order XLVIII SC Rules 2013 — 30 days from the date of the order.
+- **Transfer Petition** under Sec. 25 CPC / Sec. 446 BNSS (corresponding to Sec. 406 CrPC 1973) — no limitation; computed from the cause for transfer.
+- **Review Petition** under Order XLVII CPC read with Order XLVII SC Rules 2013 — 30 days from the date of the order.
 - **Curative Petition** (Rupa Ashok Hurra (2002) 4 SCC 388) — no statutory period; filed as soon as the ground crystallises after review dismissal.
 
 ---
@@ -123,9 +123,9 @@ Cover-page discipline (NON-NEGOTIABLE): SYNOPSIS, LIST OF DATES, LIST OF ANNEXUR
 
 ## 6. The Advocate-on-Record (AOR) Certificate — load-bearing
 
-Under Order IV Rule 1(c) of the Supreme Court Rules, 2013, no petition / appeal can be filed or admitted unless presented through an Advocate-on-Record. The AOR Certificate is mandatory and its language is word-perfect under Rule 1(c):
+Under Order IV of the Supreme Court Rules, 2013, petitions / appeals are presented through an Advocate-on-Record (save for narrow leave-to-appear-in-person applications under Order IV Rule 1(c), subject to Registrar interaction and office report). For Special Leave Petitions, the AOR Certificate under Order XXI Rule 3(1) / Order XXII Rule 2(1) read with Order IV of the Supreme Court Rules, 2013 is mandatory and its language is verbatim:
 
-> The Advocate-on-Record certifies that the petition is confined to the pleadings before the Court / Tribunal whose order is challenged and the other statutory requirements of the Supreme Court Rules 2013 have been complied with.
+> Certified that the Special Leave Petition is confined only to the pleadings before the Court / Tribunal whose order is challenged and the other documents relied upon in those proceedings. No additional facts, documents or grounds have been taken therein or relied upon in the Special Leave Petition. It is further certified that the copies of the documents / annexures attached to the Special Leave Petition are necessary to answer the questions of law raised in the Petition or to make out grounds urged in the Special Leave Petition for consideration of this Hon'ble Court.
 
 The skill renders the AOR Certificate block with placeholders for AOR name, code, signature, and date. **The plugin does not draft the AOR Certificate language; the language is recited verbatim from the Rule (public-domain, statutory).**
 

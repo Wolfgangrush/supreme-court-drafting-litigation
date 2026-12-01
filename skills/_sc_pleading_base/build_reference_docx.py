@@ -1,27 +1,25 @@
-"""Build a filing-grade Bombay-HC reference.docx with locked Word styles.
+"""Build a filing-grade Supreme Court of India reference.docx with locked Word styles.
 
-Matches the structural conventions of the actual filed Second Appeal pleading
-(a representative party v. State of Maharashtra, Bombay HC,
-2026) used as the filing-grade reference:
+Matches the Supreme Court Registry formatting specification:
 
 - Body (Normal): TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
 - Heading 1 (court header / case-number / cover-page anchors): TNR 14pt bold
-  centered, NOT underlined (court header convention)
-- Heading 2 (spaced section headers — F A C T S / G R O U N D S / P R A Y E R /
-  I N D E X / S Y N O P S I S / L I S T   O F   A N N E X U R E S): TNR 14pt
-  bold + UNDERLINED + centered + letter-spacing
-- Heading 3 (unspaced section headers — SUBSTANTIAL QUESTIONS OF LAW /
-  ACTS & RULES / CITATIONS / MOST RESPECTFULLY SHEWETH): TNR 14pt bold +
-  UNDERLINED + left or centered (per Drafter choice)
+  centered, NOT underlined
+- Heading 2 (spaced section headers — S Y N O P S I S / L I S T   O F   D A T E S /
+  S T A T E M E N T   O F   F A C T S / Q U E S T I O N S   O F   L A W /
+  G R O U N D S / M A I N   P R A Y E R / L I S T   O F   A N N E X U R E S):
+  TNR 14pt bold + UNDERLINED + centered + letter-spacing
+- Heading 3 (ground sub-headers, prayer sub-clause anchors, accompanying
+  application titles): TNR 14pt bold + left-aligned, NOT underlined
 - Title style: TNR 14pt bold centered (for statutory opening line like
-  SECOND APPEAL UNDER SECTION 100 CPC — bold + UNDERLINED)
+  SPECIAL LEAVE PETITION (CIVIL) UNDER ARTICLE 136...)
 - Tables: tblLayout=fixed; first-row bold centered; explicit cell margins
-- Page numbers: centered at TOP of page (Bombay HC convention per the
-  filed pleading — pages numbered at top center, not bottom)
+- Page numbers: centered at BOTTOM of page (Supreme Court Registry convention)
 
 NOTE: Even with tblLayout=fixed locked, pandoc's pipe-table column widths are
 not reliably honoured. The Drafter MUST run the post-pandoc `fix_docx_tables.py`
-script after pandoc conversion to force the correct column widths.
+script (via `pair_md_to_docx.sh`) after pandoc conversion to force the correct
+column widths.
 """
 import sys
 from pathlib import Path
@@ -29,7 +27,6 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
@@ -103,7 +100,7 @@ def lock_style(style, *, font="Times New Roman", size_pt=14, bold=False,
 def main():
     doc = Document()
 
-    # A4 + Bombay HC margins
+    # A4 + Supreme Court Registry margins
     section = doc.sections[0]
     section.page_height = Cm(29.7)
     section.page_width = Cm(21.0)
@@ -140,18 +137,17 @@ def main():
                outline_level=1)
     h2.paragraph_format.first_line_indent = Cm(0)
 
-    # Heading 3: unspaced section headers — SUBSTANTIAL QUESTIONS OF LAW,
-    # ACTS & RULES, CITATIONS, MOST RESPECTFULLY SHEWETH, statutory openings
-    # Bold + UNDERLINED + centered (Drafter can override alignment via inline style)
+    # Heading 3: ground sub-headers (Ground A, B, C...), prayer sub-clause anchors,
+    # and Accompanying Application titles — Bold + left-aligned, NOT underlined
     h3 = doc.styles["Heading 3"]
     lock_style(h3, font="Times New Roman", size_pt=14, bold=True,
-               underline=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+               underline=False, align=WD_ALIGN_PARAGRAPH.LEFT,
                line_spacing=1.5, color="000000",
                space_before_pt=12, space_after_pt=6, keep_with_next=True,
                outline_level=2)
     h3.paragraph_format.first_line_indent = Cm(0)
 
-    # Heading 4: left-aligned bold underlined (for "MOST RESPECTFULLY SHEWETH:" type)
+    # Heading 4: left-aligned bold underlined (for "MOST RESPECTFULLY SHOWETH:" type)
     h4 = doc.styles["Heading 4"]
     lock_style(h4, font="Times New Roman", size_pt=14, bold=True,
                underline=True, align=WD_ALIGN_PARAGRAPH.LEFT,
@@ -160,7 +156,7 @@ def main():
                outline_level=3)
     h4.paragraph_format.first_line_indent = Cm(0)
 
-    # Title style — for statutory opening like "SECOND APPEAL UNDER SECTION 100..."
+    # Title style — for statutory opening like "SPECIAL LEAVE PETITION (CIVIL)..."
     title = doc.styles["Title"]
     lock_style(title, font="Times New Roman", size_pt=14, bold=True,
                underline=True, align=WD_ALIGN_PARAGRAPH.CENTER,
@@ -184,13 +180,12 @@ def main():
     except KeyError:
         pass
 
-    # Page numbers at TOP CENTER (Bombay HC convention per the
-    # filed pleading — pages numbered at top, not bottom)
+    # Page numbers at BOTTOM CENTER (Supreme Court Registry convention)
     section = doc.sections[0]
-    header = section.header
-    header_para = header.paragraphs[0]
-    header_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = header_para.add_run()
+    footer = section.footer
+    footer_para = footer.paragraphs[0]
+    footer_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = footer_para.add_run()
     fldChar1 = OxmlElement("w:fldChar")
     fldChar1.set(qn("w:fldCharType"), "begin")
     instrText = OxmlElement("w:instrText")
@@ -205,15 +200,14 @@ def main():
     run.font.size = Pt(12)
 
     # Demo content for visual check + style anchor — pandoc replaces with draft
-    doc.add_paragraph("IN THE HIGH COURT OF JUDICATURE AT BOMBAY BENCH AT [BENCH CITY].",
-                      style="Heading 1")
-    doc.add_paragraph("WRIT PETITION NO. _______ OF 2026", style="Heading 1")
-    p = doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
-    doc.add_paragraph("F A C T S", style="Heading 2")
-    doc.add_paragraph("Body inside F A C T S section.")
-    doc.add_paragraph("ACTS & RULES", style="Heading 3")
-    doc.add_paragraph("Indian Evidence Act 1872 / Civil Procedure Code 1908")
-    doc.add_paragraph("MOST RESPECTFULLY SHEWETH:", style="Heading 4")
+    doc.add_paragraph("IN THE SUPREME COURT OF INDIA", style="Heading 1")
+    doc.add_paragraph("SPECIAL LEAVE PETITION (CIVIL) NO. _______ OF 2026", style="Heading 1")
+    doc.add_paragraph("Style template — pandoc replaces this body. Normal style: TNR 14pt 1.5 spacing justified 0.5cm first-line indent.")
+    doc.add_paragraph("S T A T E M E N T   O F   F A C T S", style="Heading 2")
+    doc.add_paragraph("Body inside S T A T E M E N T   O F   F A C T S section.")
+    doc.add_paragraph("Ground A — Substantial Question of Law", style="Heading 3")
+    doc.add_paragraph("Constitutional and statutory grounds.")
+    doc.add_paragraph("MOST RESPECTFULLY SHOWETH:", style="Heading 4")
     doc.add_paragraph("Body following Heading 4.")
 
     doc.save(str(OUT_PATH))

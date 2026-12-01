@@ -25,8 +25,9 @@ statutory_opening: |
 limitation_period_days: 90
 limitation_period_days_if_certificate_refused: 60
 limitation_source: |
-  Article 133 of the Constitution of India read with the Limitation Act, 1963
-  and Order XXI Rule 3 of the Supreme Court Rules, 2013
+  Article 133 of the Schedule to the Limitation Act, 1963 read with Order XXI Rule 1
+  of the Supreme Court Rules, 2013 (and Article 134A of the Constitution where a
+  certificate of fitness was applied for and refused)
 mandatory_declarations:
   - rule: "Rule 3(2) of Order XXI, SC Rules 2013"
     content: "No other petition seeking leave to appeal has been filed against the impugned judgment / order."
@@ -60,7 +61,7 @@ The universal section order from the base applies. Slot-specific notes for SLP (
 | 8 | Questions of Law | At least one substantial question of law warranting interference under Art. 136. Authored fresh from the facts; never lifted. |
 | 9 | Grounds | Enumerated A, B, C ... Each ground is a fresh original paragraph naming the legal proposition, the impugned reasoning, and the error. **Corpus prose is NEVER reproduced.** |
 | 13 | Declarations | Rule 3(2) declaration (no other SLP filed) + Rule 5 declaration (true copies). Verbatim from Rule (public domain). |
-| 15 | AOR Certificate | Order IV Rule 1(c) — verbatim Rule recitation; placeholders for name, code, signature, date. |
+| 15 | AOR Certificate | Order XXI Rule 3(1) read with Order IV — verbatim recitation; placeholders for name, code, signature, date. |
 
 ## Limitation computation
 
@@ -84,9 +85,7 @@ If the case folder shows filing beyond the window, the skill auto-includes a **C
 ${CLAUDE_PLUGIN_ROOT}/skills/slp-civil-draft/format-from-user.md
 ```
 
-The user pastes their preferred canonical SLP-Civil format (their own drafting style for connective phrasing, paragraph numbering, prayer wording variants) into this file. The Drafter agent uses it as a style reference, not as a content source.
-
-**DO NOT assume language. Fail-stop until `format-from-user.md` exists.**
+The file ships pre-populated with a canonical SLP-Civil baseline. You may optionally override it by editing the file or placing `<case-folder>/format-from-user.md`. The Drafter agent uses it as a style reference, not as a content source. **No fail-stop if left uncustomized; only halt if the shipped baseline file is missing or empty.**
 
 The plugin's own SKILL files contain ONLY: statutory recitations, structural section headers, placeholders, and authored-fresh connective skeleton. No verbatim drafted prose from any external source has been transcribed.
 
@@ -112,21 +111,7 @@ Patterns encoded in this file trace to:
 - Constitution of India, Article 136
 - Supreme Court Rules, 2013 — Order XXI (Civil SLP), Order IV (AOR), Schedule Form 28
 - SC Registry Practice Directions (Synopsis / List of Dates / Annexure prefixing)
-- Limitation Act, 1963 + Article 133 of the Constitution
+- Article 133 of the Schedule to the Limitation Act, 1963 + Article 134A of the Constitution
 - Cross-validation report `validation-slp.md` (Phase 03 of the India-Legal Corpus Pipeline)
 
 No drafted prose has been transcribed from the corpus or from any third-party advocate's drafts. The Drafter agent authors fresh case-specific prose at runtime from the user-supplied case folder.
-
----
-
-## Status: SKELETON v0.0.1 — 2026-05-15
-
-This is the SKILL.md skeleton authored at Sprint 1 Day 1. Pending work before v0.1.0-alpha:
-
-- [ ] `format-from-user.md` template page with placeholders for the user's preferred SLP-Civil format
-- [ ] Drafter agent SLP-Civil branch in `agents/drafter/drafter.md`
-- [ ] Verifier agent SC-specific checks (AOR Certificate verbatim match, annexure prefix `P-N`, limitation window sanity, etc.)
-- [ ] Worked-example case-folder template (placeholders only) under `examples/slp-civil-example/`
-- [ ] Quality gate pass per `05-quality-gates.md` of the corpus pipeline
-
-These will be ticked off across Sprint 1 (Days 5-7 of HC summer vacation 2026).

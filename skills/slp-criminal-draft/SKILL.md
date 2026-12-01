@@ -28,8 +28,9 @@ limitation_period_days_special: |
   (ii) 60 days if certificate of fitness under Article 134A has been refused by the High Court
   (iii) 30 days where the SLP arises out of a Tribunal order (case-type specific; verify with AOR)
 limitation_source: |
-  Article 134 of the Constitution of India read with the Limitation Act, 1963
-  and Order XXII Rule 1(1) of the Supreme Court Rules, 2013
+  Article 133 of the Schedule to the Limitation Act, 1963 read with Order XXII Rule 1
+  of the Supreme Court Rules, 2013 (and Article 134A of the Constitution where a
+  certificate of fitness was applied for and refused)
 mandatory_declarations:
   - rule: "Rule 2(2) of Order XXII, SC Rules 2013"
     content: "No other petition seeking leave to appeal has been filed against the impugned judgment / order."
@@ -48,8 +49,8 @@ dual_citation_note: |
   the trial was conducted under the old code.
 
   Example:
-    "Section 482 of the Bharatiya Nagarik Suraksha Sanhita 2023
-    (corresponding to Section 528 of the Code of Criminal Procedure 1973,
+    "Section 528 of the Bharatiya Nagarik Suraksha Sanhita 2023
+    (corresponding to Section 482 of the Code of Criminal Procedure 1973,
     applicable where the prosecution was instituted prior to 1 July 2024)"
 accompanying_applications:
   - suspension_of_sentence        # where the petitioner is in custody and seeks suspension
@@ -57,7 +58,7 @@ accompanying_applications:
   - condonation_of_delay          # where filed beyond the limitation window
   - exemption_from_filing_certified_copy
   - exemption_from_filing_official_translation  # where impugned order is in regional language
-  - permission_to_appear_in_person  # where Petitioner appears in person
+  - permission_to_appear_in_person  # where Petitioner seeks leave to appear in person under Order IV Rule 1(c), SC Rules 2013 (subject to Registrar interaction / office report)
 typical_annexure_order:
   - P-1: Certified copy of the impugned judgment / order of the High Court
   - P-2: Copy of the trial court judgment (where applicable)
@@ -82,7 +83,7 @@ The universal section order from `_sc_pleading_base` applies. SLP-Criminal-speci
 | 11 | Main Prayer | Grant of leave to appeal + setting aside the impugned judgment / order. |
 | 12 | Interim Prayer | Suspension of sentence + grant of bail pending disposal of the SLP (where applicable). |
 | 13 | Declarations | Rule 2(2) declaration (no other SLP filed) + Rule 4 declaration (true copies). Verbatim from Rule. |
-| 15 | AOR Certificate | Order IV Rule 1(c) — verbatim Rule recitation; placeholders for AOR name, code, signature, date. |
+| 15 | AOR Certificate | Order XXII Rule 2(1) read with Order IV — verbatim recitation; placeholders for AOR name, code, signature, date. |
 
 ## Limitation computation
 
@@ -106,7 +107,7 @@ If the case folder shows filing beyond the window, the skill auto-includes a **C
 ${CLAUDE_PLUGIN_ROOT}/skills/slp-criminal-draft/format-from-user.md
 ```
 
-User pastes their preferred SLP-Criminal style references. Drafter uses for style alignment only, not for content. **Fail-stop until `format-from-user.md` exists.**
+Ships pre-populated with a canonical SLP-Criminal baseline; optionally override in this file or `<case-folder>/format-from-user.md`. Drafter uses for style alignment only, not for content. **No fail-stop if left uncustomized; only halt if the shipped baseline file is missing or empty.**
 
 ## Hard rules (in addition to those inherited)
 
@@ -137,14 +138,3 @@ Patterns encoded in this file trace to:
 - Pritam Singh v. State AIR 1950 SC 169 (citation for the "substantial question of law / gross injustice" jurisprudence under Art 136; quoted only as authority, no prose lifted)
 
 No drafted prose has been transcribed from the corpus or from any third-party advocate's drafts.
-
----
-
-## Status: SKELETON v0.0.1 — 2026-05-15
-
-Authored Sprint 1 Day 1. Pending pre-ship:
-- [ ] `format-from-user.md` template page
-- [ ] Drafter agent SLP-Criminal branch in `agents/drafter/drafter.md`
-- [ ] Verifier SC-specific checks (dual-citation enforcement, custody-status presence, AOR cert verbatim, annexure prefix)
-- [ ] Worked-example case-folder template under `examples/slp-criminal-example/` (placeholders only)
-- [ ] Quality gate pass per `05-quality-gates.md`

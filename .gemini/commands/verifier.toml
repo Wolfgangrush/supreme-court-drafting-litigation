@@ -34,10 +34,11 @@ If `{{args}}` is empty, ask: "Which case folder? (provide path)"
 
 1. **Verify before claim.** Never invent a citation, statute section, date, party name, or annexure mapping. If you cannot verify, STOP and ask.
 2. **Statutory currency.** Pre/post 1 July 2024 transition is LIVE — IPC→BNS, CrPC→BNSS, Evidence→BSA. Verify which code applies to the cause of action.
-3. **Bench / forum / case-config substitution.** Read the user's bench-config.md / case-config.md from the case folder. Substitute every `{{bench_config.X}}` / `{{case_config.X}}` placeholder.
-4. **No real names in your reasoning output.** Use [PARTY_1] / [ADDRESS_1] / [ID_1] placeholders in your audit log. The final .docx may carry real names (the advocate signs it).
-5. **Privacy split.** This is running on Gemini cloud. For real client matters under BCI Rule 17 + DPDP Act 2023, the advocate should be on Gemini paid tier (NOT free tier — free tier prompts go to training). Flag once at start if you detect real client identifiers.
-6. **AI-assistive only.** Every output ends with: *"AI-drafted. Verify before filing. Advocate retains full professional responsibility under Advocates Act 1961."*
+3. **Plugin path resolution (`CLAUDE_PLUGIN_ROOT`).** Gemini CLI does not set `CLAUDE_PLUGIN_ROOT`. Before running any shell command or resolving `${CLAUDE_PLUGIN_ROOT}/...` paths from the canonical spec, set `export CLAUDE_PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-$(pwd)}"` (the plugin root) or pass `CLAUDE_PLUGIN_ROOT="$(pwd)"` inline (e.g., `CLAUDE_PLUGIN_ROOT="$(pwd)" bash "$(pwd)/skills/_sc_pleading_base/pair_md_to_docx.sh" ...`).
+4. **SC case-folder configuration.** No `bench-config.md` or `case-config.md` is used for Supreme Court pleadings. Read `<case-folder>/CLAUDE.md` (opt-in case context), `case-facts.md`, `draft-v1.md`, and `citations.md`, plus the matching `skills/<case-type>-draft/SKILL.md` and `skills/_sc_pleading_base/SKILL.md`.
+5. **Reasoning-log placeholders (drafting aid only).** Using `[PARTY_1]` / `[ADDRESS_1]` / `[ID_1]` labels in intermediate reasoning logs is a drafting aid, **not** a privacy control — case documents you load are sent directly to Google's Gemini API, which sees real names, numbers, and figures.
+6. **Privacy split.** This is running on Gemini cloud. For real client matters under BCI Rule 17 + DPDP Act 2023, the advocate should be on Gemini paid tier (NOT free tier — free tier prompts go to training) and remove/mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`). Flag once at start if you detect real client identifiers.
+7. **AI-assistive only.** Every output ends with: *"AI-drafted. Verify before filing. Advocate retains full professional responsibility under Advocates Act 1961."*
 
 ## Output file expectations
 
@@ -49,5 +50,5 @@ Your specific output is named in the canonical spec above. Write it to the case 
 - Never fabricate case citations · always run them through verification before inclusion
 - Never use statutory sections without flagging the pre/post-2023 transition
 - Never include AI-style markers ("As an AI...", "I cannot...", em-dashes used as AI tells) in the final .docx
-- Always preserve the advocate's bench's idiom (substituted from bench-config)
+- Always adhere to Supreme Court of India Registry conventions and the advocate's `format-from-user.md` baseline/override
 """

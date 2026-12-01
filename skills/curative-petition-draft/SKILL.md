@@ -128,7 +128,7 @@ typical_annexure_order:
 ${CLAUDE_PLUGIN_ROOT}/skills/curative-petition-draft/format-from-user.md
 ```
 
-Fail-stop until file exists.
+Ships pre-populated with a canonical Curative Petition baseline; optionally override in this file or `<case-folder>/format-from-user.md`. **No fail-stop if left uncustomized; only halt if the shipped baseline file is missing or empty.**
 
 ## Provenance
 
@@ -138,13 +138,3 @@ Fail-stop until file exists.
 - Yakub Memon v. State of Maharashtra (2015) 9 SCC 552 (narrow reading of the "other ground" limb)
 
 Case-law cited as authority only; no prose lifted. The Petition's own grounds are authored fresh.
-
----
-
-## Status: SKELETON v0.0.1 — 2026-05-15
-
-Pending:
-- [ ] `format-from-user.md` template
-- [ ] Drafter Rupa-Hurra three-limb branching
-- [ ] Senior Advocate Certificate Block design
-- [ ] Quality gate pass

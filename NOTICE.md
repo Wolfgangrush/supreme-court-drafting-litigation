@@ -14,7 +14,7 @@ This plugin contains the following categories of content, and **only** the follo
 
 (b) **Formatting conventions** — Registry-compliant text-formatting conventions of the Supreme Court of India — A4 paper, Times New Roman 14, 1.5 line spacing, 4 cm left margin, annexure marker prefixing (`P-N` / `R-N`), Synopsis page limit, List of Dates tabular format, AOR Certificate verbatim layout.
 
-(c) **Constitutional and statutory references** — citations to the Constitution of India (Articles 32, 136, 137, 141, 142, 144), the Supreme Court Rules 2013 (Orders IV, IX, XXI, XXII, XXXVIII, XL, XLVII, XLVIII, and Schedule Forms 28 and 32), the Code of Civil Procedure 1908 (Section 25, Order XLVII), the Bharatiya Nagarik Suraksha Sanhita 2023 (Section 406), the Limitation Act 1963, and other public enactments cited as procedural authority.
+(c) **Constitutional and statutory references** — citations to the Constitution of India (Articles 32, 136, 137, 141, 142, 144), the Supreme Court Rules 2013 (Orders IV, IX, XXI, XXII, XXXVIII, XXXIX, XL, XLI, XLVII, XLVIII, and Schedule Forms 28 and 32), the Code of Civil Procedure 1908 (Section 25, Order XLVII), the Bharatiya Nagarik Suraksha Sanhita 2023 (Section 446, corresponding to Section 406 CrPC 1973), the Limitation Act 1963, and other public enactments cited as procedural authority.
 
 (d) **Procedural rule references** — citations to public rules of court (Supreme Court Rules 2013, Supreme Court Practice and Procedure Office Procedure Handbook, Supreme Court PIL Rules, Bar Council of India Standards of Professional Conduct and Etiquette under Section 49(1)(c) of the Advocates Act 1961).
 
@@ -131,9 +131,9 @@ The author of this plugin disclaims liability for any consequence arising from t
 
 ## 9. Contact
 
-All inquiries about this plugin are handled via **GitHub Issues** on the project repository.
+All inquiries about this plugin are handled via **GitHub Issues** on the project repository (for privacy-policy inquiries, see `PRIVACY.md`).
 
-This project does not have an email contact channel and does not accept private legal-services inquiries through this repository.
+This repository does not accept private legal-services inquiries.
 
 ---
 

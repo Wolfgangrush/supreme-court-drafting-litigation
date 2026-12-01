@@ -64,10 +64,13 @@ source ~/.zshrc
 
 ```
 <case-folder>/
-├── format-from-user.md           ← advocate-supplied (required)
+├── CLAUDE.md                        ← case context (case type, parties, AOR details)
+├── citations.md                     ← your confirmed list of case citations
 ├── laws/                            ← put required statute PDFs here
 └── <documents>.pdf                  ← case documents
 ```
+
+*(Optionally, override any default drafting baseline by editing `skills/<case-type>-draft/format-from-user.md` or placing a case-specific `format-from-user.md` in the case folder.)*
 
 ### Step 4 — Launch Gemini CLI from this plugin folder
 
@@ -111,10 +114,11 @@ Should produce `<case-folder>/case-facts.md` with annexure mapping + missing-law
 
 **Decision rule for client data:**
 
-- ✅ **Local Ollama** (use the bundled `ailawfirm-india` CLI with `"ai_provider": "ollama"`) → real client matters under BCI Rule 17
-- ✅ **Gemini paid tier** → drafting templates, study, mock matters, public-record matters with client consent
+- This plugin does **not** pseudonymise or redact your files automatically: any case documents you load are sent directly to the AI model you use (Google Gemini here, or Anthropic Claude in the Claude port), and the model sees real names, numbers, and figures. Any `[Placeholder]` labels in `case-facts.md` or templates are a drafting aid only, **not** a privacy control.
+- **Local Ollama (not bundled in this repository):** this repo ships only Claude Code and Gemini CLI ports and does not include a local Ollama runner or `ailawfirm-india` CLI. If confidentiality requires keeping client identifiers off cloud servers, remove or mask client identifiers manually before loading documents (for example, using the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository as an optional manual step), or use an external local inference setup outside this repo.
+- ✅ **Gemini paid tier** → drafting templates, study, mock matters, or redacted/public-record matters with client consent
 - ❌ **Gemini free tier** → never for any client work
-- ❌ **Any cloud LLM** for client data without client consent + DPA → breach of BCI Rule 17 + Advocates Act §35
+- ❌ **Any cloud LLM** for unredacted client data without client consent + DPA → breach of BCI Rule 17 + Advocates Act §35
 
 ---
 
@@ -181,7 +185,7 @@ This Gemini port is **assistive drafting infrastructure**, not autonomous decisi
 
 The publisher (wolfgang_rush) does NOT recommend Gemini CLI specifically, receives no compensation from Google, and verifies no claims about Gemini's privacy posture. You have chosen to integrate this plugin with Gemini CLI and assume all risk under MIT license + Google's Gemini API terms.
 
-For client matters under BCI Rule 17 → local Ollama. For non-client work → Gemini paid tier is acceptable.
+For client matters under BCI Rule 17 → remove/mask client identifiers beforehand (e.g., manually via `pseudonymisation-gateway`) or run an external local model outside this repository. For non-client or redacted work → Gemini paid tier is acceptable.
 
 ---
 

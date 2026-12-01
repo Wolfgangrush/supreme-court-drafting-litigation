@@ -11,7 +11,7 @@ This document is the end-user guide for any Advocate-on-Record or advocate worki
 | **A Claude-compatible runtime** | This plugin runs inside any Anthropic-compatible runtime that parses the standard SKILL.md plugin format — the official Anthropic plugin client, the Anthropic Desktop application, or a custom Anthropic-API-based runtime built to the same conventions |
 | **An active Anthropic API account** | The plugin invokes the Anthropic API through your chosen runtime; usage is billed to your account |
 | **Microsoft Word or LibreOffice** | To open and review the `.docx` output |
-| **`pandoc`** (optional but recommended) | Installed via Homebrew (`brew install pandoc`) or apt (`sudo apt install pandoc`). The plugin uses pandoc to render the `.docx`. Without pandoc, falls back to `python-docx`. |
+| **`pandoc` + `python-docx`** (required for `.docx` output) | Installed via Homebrew (`brew install pandoc`) or apt (`sudo apt install pandoc`), plus `pip install python-docx`. The plugin uses `pair_md_to_docx.sh` (`pandoc` + `fix_docx_tables.py`) to render `.docx` outputs with SC Registry styles and fixed table widths. |
 | **Your case folder** | A directory on your computer containing the case documents (PDFs of impugned order, lower-court pleadings, FIR/chargesheet for criminal, etc.) |
 
 ---
@@ -21,7 +21,7 @@ This document is the end-user guide for any Advocate-on-Record or advocate worki
 The plugin is a directory of markdown skill files + agent files. Clone it to wherever your Anthropic runtime discovers plugins (consult your runtime's documentation for the exact path):
 
 ```bash
-git clone https://github.com/wolfgang-rush/supreme-court-drafting \
+git clone https://github.com/Wolfgangrush/supreme-court-drafting-litigation.git \
   <your-anthropic-plugins-folder>/supreme-court-drafting
 ```
 
@@ -29,16 +29,16 @@ Verify the plugin loads in your runtime according to your runtime's standard plu
 
 ---
 
-## 3. One-time setup — paste your drafting style references
+## 3. Optional setup — customise your drafting style references
 
-Each case-type skill has a `format-from-user.md` file under `skills/<case-type>-draft/`. These files request **your own preferred drafting style** for each section (Synopsis opener, List of Dates style, Cause Title formatting, AOR Certificate signature-block layout, etc.).
+Each case-type skill ships a pre-populated `format-from-user.md` baseline under `skills/<case-type>-draft/`. These files define the canonical drafting style for each section (Synopsis opener, List of Dates style, Cause Title formatting, AOR Certificate signature-block layout, etc.).
 
-Open each file and paste your preferred style. The plugin uses these for connective-phrase alignment — it does NOT pull case-specific content from them.
+Open any file to customise it with your preferred style (or place a per-case `format-from-user.md` override inside your case folder). The plugin uses these for connective-phrase alignment — it does NOT pull case-specific content from them.
 
-You only do this once per Claude installation. Subsequent cases reuse your saved style.
+You only do this if you want to override the shipped baselines. Subsequent cases reuse your saved style.
 
 ```bash
-# Open each format-from-user.md in your editor
+# Optional: customise any format-from-user.md in your editor
 cd ~/.claude/plugins/supreme-court-drafting/skills
 $EDITOR slp-civil-draft/format-from-user.md
 $EDITOR slp-criminal-draft/format-from-user.md
@@ -48,7 +48,7 @@ $EDITOR review-petition-draft/format-from-user.md
 $EDITOR curative-petition-draft/format-from-user.md
 ```
 
-If you skip this step, the Drafter will fail-stop on the first invocation and remind you.
+If you skip customisation, the Format and Drafter agents automatically fall back to the shipped baselines in each `format-from-user.md` (no fail-stop).
 
 ---
 
@@ -138,7 +138,7 @@ Claude Code routes to the matching skill, which fires the six-agent pipeline:
 
 3. **Drafter** writes the Statement of Facts, Questions of Law, Grounds, Prayer — original prose authored from your case facts. Inserts `[CITATION NEEDED]` placeholders where your `citations.md` does not cover an asserted proposition. Produces `draft-v1.md` and `draft-v1.docx`.
 
-4. **Verifier** runs twelve SC-specific anti-hallucination checks against `draft-v1.md`. Produces `verification-report.md` with every flag.
+4. **Verifier** runs fourteen SC-specific anti-hallucination and formatting checks (`F1`–`F14`) against `draft-v1.md`. Produces `verification-report.md` (and `verification-report.docx`) with every flag.
 
 5. **Refiner** applies the Verifier's flags, polishes language, enforces SC Registry formatting (A4, Times New Roman 14, 1.5 line spacing, 4cm left margin), normalises citations, removes AI-style markers. Produces `draft-v2.docx`.
 
@@ -182,8 +182,8 @@ When you are satisfied, print, sign, and present at the Supreme Court Registry.
 
 ## 8. Help and contact
 
-- Bug reports / feature requests / Registry-validation feedback: open a GitHub Issue at https://github.com/wolfgang-rush/supreme-court-drafting/issues
-- This project does not have an email contact channel and does not accept private legal-services inquiries.
+- Bug reports / feature requests / Registry-validation feedback: open a GitHub Issue at https://github.com/Wolfgangrush/supreme-court-drafting-litigation/issues
+- General inquiries go through GitHub Issues (for privacy-policy inquiries, see `PRIVACY.md`); this project does not accept private legal-services inquiries.
 - The plugin is released under the MIT licence — see `LICENSE`.
 - For provenance and Bar Council Rule 36 compliance details, see `NOTICE.md`.
 
@@ -193,12 +193,12 @@ When you are satisfied, print, sign, and present at the Supreme Court Registry.
 
 | Problem | Fix |
 |---|---|
-| Drafter halts with `STYLE.FAIL_STOP` | You have not pasted style references into `format-from-user.md`. Open the file and paste your preferred style. |
+| Format or Drafter halts with `STYLE.FAIL_STOP` | The shipped `skills/<case-type>-draft/format-from-user.md` baseline is missing or empty. Restore the file or supply `<case-folder>/format-from-user.md`. |
 | Reader halts with `Need PDF` | You have referenced a statute (e.g., POCSO Act) whose PDF is not in your case folder's `laws/` subfolder. Add the PDF. |
 | Verifier flags `F9 — fundamental right not invoked` (Art 32 case) | Your case-folder `CLAUDE.md` does not specify the fundamental right under Part III of the Constitution being invoked. Add the article (e.g., `Article 21 — right to personal liberty`). |
 | Verifier flags many `F3 — citation not in citations.md` items | Your case folder references citations that you have not yet confirmed. Add them to `citations.md` AND re-run, OR accept the `[CITATION NEEDED]` placeholders and fill them manually post-draft. |
-| `.docx` output looks unformatted | Pandoc may not be installed. The plugin falls back to python-docx, which produces a usable file but without the full SC Registry template. Install pandoc (`brew install pandoc`) for best results. |
-| Verifier flags `F12 — placeholder violation` | A real name / date / case number has leaked into the draft where a placeholder should be. The Refiner restores the placeholder; verify the result before signing. |
+| `.docx` output fails or looks unformatted | Ensure `pandoc` (`brew install pandoc` / `sudo apt install pandoc`) and `python-docx` (`pip install python-docx`) are installed so `pair_md_to_docx.sh` can apply the shipped `reference.docx` and `fix_docx_tables.py`. |
+| Verifier flags `F12 — placeholder violation` | An unfilled template placeholder (`[Petitioner Name]`, `<DD.MM.YYYY>`, `<<DRAFTER:*>>`, etc.) remains in the draft where populated case data from `case-facts.md` should appear. Populate or resolve it before signing. |
 
 ---
 

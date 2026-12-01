@@ -20,7 +20,7 @@ The Supreme Court Registry rejects petitions on minor formatting deviations. Pan
 | Line spacing | 1.5 |
 | Left margin (binding side) | 4 cm |
 | Top / bottom / right margin | 2.5 cm |
-| Section headers | Title Case, bold, 14 point |
+| Section headers | Spaced uppercase `## Heading 2` (bold, underlined, centered, letter-spaced, 14 pt); `### Heading 3` bold left, 14 pt |
 | Page numbers | Centred at bottom of page |
 | Folder colour at filing | White for SLP Civil · Blue for SLP Criminal (per Registry direction; verified at filing — not a `.docx` property) |
 
@@ -65,25 +65,26 @@ The Supreme Court Registry rejects petitions on minor formatting deviations. Pan
 
 ## How the Drafter uses it
 
-The Drafter renders markdown to `.docx` via:
+The Drafter renders markdown to `.docx` via `pair_md_to_docx.sh`:
 
 ```bash
-pandoc draft-v1.md -o draft-v1.docx \
-  --reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_sc_pleading_base/reference.docx"
+bash "${CLAUDE_PLUGIN_ROOT}/skills/_sc_pleading_base/pair_md_to_docx.sh" "<case-folder>/draft-v1.md"
 ```
 
-Pandoc reads the styles from your customised `reference.docx` and applies them to every section of the draft. Body text → Normal style. Section headings → Heading 1 / 2 / 3 styles. Tables → Table style.
+The helper invokes `pandoc` with `--reference-doc="${CLAUDE_PLUGIN_ROOT}/skills/_sc_pleading_base/reference.docx"` and `--from=markdown+pipe_tables+raw_tex`, then runs `fix_docx_tables.py` so table column widths are preserved. Pandoc reads the styles from your customised `reference.docx` and applies them to every section of the draft. Body text → Normal style. Section headings → Heading 1 / 2 / 3 styles. Tables → Table style.
 
 ---
 
-## Fallback if pandoc is unavailable
+## Requirements
 
-The Drafter falls back to `python-docx` (which uses simpler default styles). This produces a usable `.docx` but does not match SC Registry formatting precisely. For Registry-compliant output, install pandoc:
+Both `pandoc` and `python3` with `python-docx` are required (there is no standalone `python-docx` fallback):
 
 ```bash
 # macOS
 brew install pandoc
+pip install python-docx
 
 # Linux (Debian/Ubuntu)
 sudo apt install pandoc
+pip install python-docx
 ```

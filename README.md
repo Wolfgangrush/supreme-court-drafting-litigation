@@ -23,12 +23,12 @@
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive — Reader agent invokes the gateway:** This drafting plugin's **Reader agent** (the first agent in the 6-agent pipeline) calls [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (MIT · wolfgang_rush) on the user's case folder BEFORE any cloud-LLM call. Real client names · government IDs · case numbers · phone numbers · currency amounts are replaced with placeholders (`[PERSON_1]` · `[AADHAAR_1]` · `[CASE_NO_1]` · etc.) in a session-scoped in-memory token map that never touches disk. Downstream agents (Format · Drafter · Verifier · Refiner) work entirely on the sanitized text. The **Overseer agent** (the final agent) calls `desanitize()` to restore real values in the final pleading before it reaches the file system. Cloud LLM vendors never see your client's real PII.
+> 🛡️ **Privacy notice — no built-in pseudonymisation:** This plugin does **not** pseudonymise or redact your files automatically. Any case documents you load are sent directly to the AI model you use (Anthropic Claude or Google Gemini), and the model sees real names, numbers, and figures. Any `[Placeholder]` labels in `case-facts.md` or templates are a drafting aid only, **not** a privacy control. If client confidentiality requires it, remove or mask client identifiers before loading documents into your case folder (for example, as an optional manual step using the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository before running the pipeline).
 
 
 ## 🚀 Install — wolfgang_rush marketplace
 
-This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolfgangrush/wolfgang-rush-marketplace) — 14 Indian-court drafting plugins distributed via one Claude Code marketplace.
+This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolfgangrush/wolfgang-rush-marketplace) — 13 Indian-court drafting plugins distributed via one Claude Code marketplace.
 
 **Via Claude Code (CLI) — recommended for the plugin family:**
 
@@ -37,7 +37,7 @@ This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolf
 /plugin install supreme-court-drafting@wolfgang-rush
 ```
 
-**Via Claude Desktop:** see the [Installation](#installation) section below for the `.zip` upload flow.
+**Via Claude Desktop:** see the [Installation](#installation) section below for the `git clone` setup flow.
 
 ---
 
@@ -91,7 +91,7 @@ The plugin ships **six case-type skills**, each grounded in the statutory author
 
 ### 2. `slp-criminal-draft` — Special Leave Petition (Criminal)
 
-**Statutory authority:** Article 136 of the Constitution + Order XXII of the Supreme Court Rules 2013 (Form 32 prescribed format). **Use case:** challenge to a final judgment, sentence, or order in any criminal cause or matter passed by any High Court or any tribunal exercising criminal jurisdiction. **Facts the skill asks for:** the impugned judgment + its date, the trial and HC procedural history, the conviction / acquittal under challenge, the sentence under challenge, the limitation position, the questions of law (procedural and substantive), the bail / custody position. **Output:** complete SLP (Criminal) with the same architecture as SLP (Civil), plus the conviction-specific Grounds (Section 304 IPC sustainable on evidence? appreciation of evidence by HC? sentencing principles? etc.) and the bail-pending-SLP application where the case requires.
+**Statutory authority:** Article 136 of the Constitution + Order XXII of the Supreme Court Rules 2013 (Form 32 prescribed format). **Use case:** challenge to a final judgment, sentence, or order in any criminal cause or matter passed by any High Court or any tribunal exercising criminal jurisdiction. **Facts the skill asks for:** the impugned judgment + its date, the trial and HC procedural history, the conviction / acquittal under challenge, the sentence under challenge, the limitation position, the questions of law (procedural and substantive), the bail / custody position. **Output:** complete SLP (Criminal) with the same architecture as SLP (Civil), plus the conviction-specific Grounds (Section 105 BNS 2023 (corresponding to Section 304 IPC 1860 for pre-1 July 2024 offences) sustainable on evidence? appreciation of evidence by HC? sentencing principles? etc.) and the bail-pending-SLP application where the case requires.
 
 ### 3. `writ-art32-draft` — Writ Petition under Article 32
 
@@ -99,7 +99,7 @@ The plugin ships **six case-type skills**, each grounded in the statutory author
 
 ### 4. `transfer-petition-draft` — Transfer Petition
 
-**Statutory authority:** Section 25 of the Code of Civil Procedure 1908 (for civil) / Section 406 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 406 CrPC 1973, for criminal) + Order XL of the Supreme Court Rules 2013. **Use case:** transfer of a suit / appeal / proceeding from a court in one State to a court in another State, or from one High Court to another. **Facts the skill asks for:** the proceeding to be transferred (court, case number, parties), the transferee forum sought, the grounds (territorial inconvenience / threat to fair trial / convenience of witnesses / connected matters), the supporting case-law. **Output:** complete Transfer Petition with the well-settled SC grounds — *Maneka Sanjay Gandhi v. Rani Jethmalani (1979) 4 SCC 167*; *Subramaniam Swamy v. Ramakrishna Hegde (1989) Supp 2 SCC 633*; *Anindita Das v. Srijit Das (2006) 9 SCC 197* — mapped to the facts.
+**Statutory authority:** Section 25 of the Code of Civil Procedure 1908 (for civil) / Section 446 of the Bharatiya Nagarik Suraksha Sanhita 2023 (corresponding to Section 406 CrPC 1973, for criminal) + Orders XXXIX, XL, and XLI of the Supreme Court Rules 2013. **Use case:** transfer of a suit / appeal / proceeding from a court in one State to a court in another State, or from one High Court to another. **Facts the skill asks for:** the proceeding to be transferred (court, case number, parties), the transferee forum sought, the grounds (territorial inconvenience / threat to fair trial / convenience of witnesses / connected matters), the supporting case-law. **Output:** complete Transfer Petition with the well-settled SC grounds — *Maneka Sanjay Gandhi v. Rani Jethmalani (1979) 4 SCC 167*; *Subramaniam Swamy v. Ramakrishna Hegde (1989) Supp 2 SCC 633*; *Anindita Das v. Srijit Das (2006) 9 SCC 197* — mapped to the facts.
 
 ### 5. `review-petition-draft` — Review Petition
 
@@ -122,7 +122,7 @@ The plugin is built on the **Anthropic Agent SDK** convention — six markdown a
 
 ### 1. `reader` — first agent
 
-**Reads:** every file in the case folder (PDFs, DOCXs, scanned images via OCR where present, emails, notes) + the case-type skill's `case-facts-questions.md`.
+**Reads:** every file in the case folder (PDFs, DOCXs, scanned images via OCR where present, emails, notes), `laws/`, `citations.md`, `CLAUDE.md`, and the matching case-type `SKILL.md` metadata.
 **Writes:** `case-facts.md` (with per-document audit log) + `annexure-candidates.md` (mapping documents to `P-N` annexure slots) + `missing-laws.md` (halts the pipeline if any required statute or referred judgment PDF is not supplied).
 **Why it exists:** SC pleadings rest on a chronological List of Dates, an annexure-paginated record, and traceable citations. The Reader establishes all three from the source documents *before* drafting begins, so the Drafter has nothing to invent.
 
@@ -141,7 +141,7 @@ The plugin is built on the **Anthropic Agent SDK** convention — six markdown a
 ### 4. `verifier` — fourth agent
 
 **Reads:** `draft-v1.md` + `case-facts.md` + law PDFs in `case-folder/laws/`.
-**Writes:** `verification-report.md` flagging:
+**Writes:** `verification-report.md` running 14 SC-specific checks (`F1`–`F14`), including:
 
 - **Fabricated dates** — a date in the draft that does not appear in `case-facts.md`
 - **Mis-cited sections** — a statute section in the draft that does not match the law PDF supplied
@@ -268,13 +268,13 @@ The AOR opens `final-draft.docx`, reads every paragraph, verifies every citation
 
 The plugin's `_sc_pleading_base` skill encodes:
 
-- **Order IV Rule 1(c)** — Advocate-on-Record Certificate language, verbatim
+- **Order IV & Order XXI Rule 3(1) / Order XXII Rule 2(1)** — Advocate-on-Record filing discipline and SLP Certificate language
 - **Order V** — Verification of Pleadings
 - **Order IX** — Affidavits (Form 47)
 - **Order XXI** — Appeals by Special Leave (civil) and Form 28
 - **Order XXII** — Appeals by Special Leave (criminal) and Form 32
 - **Order XXXVIII** — Writ proceedings under Article 32
-- **Order XL** — Transfer of cases
+- **Orders XXXIX, XL, and XLI** — Transfer of criminal and civil cases
 - **Order XLVII** — Review
 - **Order XLVIII** — Curative
 - **Order LV** — Forms (Form 47 Affidavit)
@@ -321,7 +321,7 @@ MIT is compatible with:
 
 ## Sibling plugins
 
-This plugin is one in the **wolfgang_rush** family of Indian legal-drafting plugins. All thirteen siblings ship under the same six-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) and the family-of-plugins doctrine — each plugin narrowly scoped to one practice area / forum:
+This plugin is one in the **wolfgang_rush** family of Indian legal-drafting plugins. All 13 plugins in the family ship under the same six-agent pipeline (Reader → Format → Drafter → Verifier → Refiner → Overseer) and the family-of-plugins doctrine — each plugin narrowly scoped to one practice area / forum:
 
 | Plugin | GitHub repo | Scope |
 |---|---|---|
@@ -357,7 +357,8 @@ Just as importantly: **the Supreme Court has publicly cautioned against AI-gener
 
 ## Roadmap
 
-- [x] **v0.1.0-alpha (current)** — SLP (Civil + Criminal), Writ Art 32, Transfer Petition, Review Petition, Curative Petition + 6-agent pipeline + shared SC pleading base
+- [x] **v0.1.0-alpha** — SLP (Civil + Criminal), Writ Art 32, Transfer Petition, Review Petition, Curative Petition + 6-agent pipeline + shared SC pleading base
+- [x] **v0.2.3-alpha (current)** — pre-customised SC `reference.docx`, table-width fixer, pipeline-optionality, and deterministic `.md` + `.docx` output pairing
 - [ ] **v0.1.x** — bug fixes, Registry-format polish, citation-discipline refinements, language-register iteration
 - [ ] **v0.x onward** — additional SC case-type skills (Caveats, Tagged Appeals from tribunals, Article 143 References, Election Petitions, standalone Article 136 Bail, etc.) as community-requested
 - [ ] **v1.0.0** — Stable release after community-validated use by sitting AORs
@@ -382,7 +383,7 @@ All inquiries and feedback via **GitHub Issues** on the project repository.
 
 Bug reports · feature requests · jurisdiction-validation offers · improvements: open an issue.
 
-This project does not have an email contact channel and **does not accept private legal-services inquiries through this repository**. No commercial engagement is offered through this plugin or its repository.
+General inquiries and feedback use GitHub Issues (for privacy-policy inquiries, see `PRIVACY.md`); this project **does not accept private legal-services inquiries through this repository**. No commercial engagement is offered through this plugin or its repository.
 
 *(Future releases may introduce a commercial layer published under a separate corporate entity — at that point this section will be updated. v0.x.x is open-source-only infrastructure with no commercial channel.)*
 

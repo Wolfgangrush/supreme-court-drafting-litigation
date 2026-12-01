@@ -58,7 +58,7 @@ accompanying_applications:
   - stay_application                              # standard
   - ad_interim_mandamus_application               # for urgent positive-duty relief
   - exemption_from_filing_certified_copy
-  - permission_to_appear_in_person                # if appearing without AOR — actually NOT permitted in SC except in narrow cases; verify
+  - permission_to_appear_in_person                # where Petitioner seeks leave to appear in person under Order IV Rule 1(c), SC Rules 2013 (subject to Registrar interaction / office report)
 typical_annexure_order:
   - P-1: Government Order / Notification / Action being challenged
   - P-2: Representation(s) made by the Petitioner to the Authority
@@ -110,7 +110,7 @@ The skill's Cause Title and Statutory Opening specify which writ(s) is sought; m
 ${CLAUDE_PLUGIN_ROOT}/skills/writ-art32-draft/format-from-user.md
 ```
 
-User pastes preferred Art-32 style. Drafter uses for style alignment only. Fail-stop until file exists.
+Ships pre-populated with a canonical Art-32 baseline; optionally override in this file or `<case-folder>/format-from-user.md`. Drafter uses for style alignment only. **No fail-stop if left uncustomized; only halt if the shipped baseline file is missing or empty.**
 
 ## Falsification triggers
 
@@ -129,14 +129,3 @@ Patterns encoded in this file trace to:
 - Cross-validation report `validation-petition.md` (mandatory paragraphs reference)
 
 No drafted prose has been transcribed from the corpus.
-
----
-
-## Status: SKELETON v0.0.1 — 2026-05-15
-
-Pending pre-ship:
-- [ ] `format-from-user.md` template
-- [ ] Drafter agent Art-32 branch
-- [ ] Habeas Corpus sub-branch testing
-- [ ] PIL-mode credentials-paragraph testing
-- [ ] Quality gate pass

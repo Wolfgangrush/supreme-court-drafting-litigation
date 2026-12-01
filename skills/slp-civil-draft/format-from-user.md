@@ -89,12 +89,12 @@ In the premises aforesaid, it is most respectfully prayed that this Hon'ble Cour
 Pass any other or further order(s) as this Hon'ble Court may deem fit and proper in the facts and circumstances of the case and in the interest of justice.
 ```
 
-## Section 8 — AOR Certificate block (verbatim per Order IV Rule 1(c) SC Rules 2013)
+## Section 8 — AOR Certificate block (verbatim per Order XXI Rule 3(1) read with Order IV SC Rules 2013)
 
 ```
 CERTIFICATE BY ADVOCATE-ON-RECORD
 
-I, [AOR Name], Advocate-on-Record for the Petitioner, do hereby certify that this Special Leave Petition is confined to the pleadings before the Hon'ble High Court / Court / Tribunal whose order is challenged and the other statutory requirements of the Supreme Court Rules, 2013 have been complied with.
+Certified that the Special Leave Petition is confined only to the pleadings before the Court / Tribunal whose order is challenged and the other documents relied upon in those proceedings. No additional facts, documents or grounds have been taken therein or relied upon in the Special Leave Petition. It is further certified that the copies of the documents / annexures attached to the Special Leave Petition are necessary to answer the questions of law raised in the Petition or to make out grounds urged in the Special Leave Petition for consideration of this Hon'ble Court.
 
 NEW DELHI                                  [AOR NAME], Advocate-on-Record
 DATE: <DD.MM.YYYY>                         Registration No. [AOR Code]
